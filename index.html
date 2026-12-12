@@ -480,5 +480,30 @@ html:has(#publicView.v87-light:not(.hidden)),body:has(#publicView.v87-light:not(
   schedule();
 })();
 </script>
+
+<script>
+(function(){
+  const grid=document.getElementById('publicCards');
+  if(!grid)return;
+  function updateEmptyCards(){
+    grid.querySelectorAll('.v77-card').forEach(card=>{
+      const open=card.querySelector('.v77-slot:not(.v77-slot-closed)');
+      const existing=card.querySelector('.v77-empty:not([data-empty-closed])');
+      const added=card.querySelector('[data-empty-closed]');
+      if(!open && !existing && card.querySelector('.v77-slot')){
+        if(!added){
+          const message=document.createElement('div');
+          message.className='v77-empty';
+          message.setAttribute('data-empty-closed','');
+          message.textContent='Aucun créneau disponible actuellement.';
+          card.appendChild(message);
+        }
+      }else if(added){added.remove();}
+    });
+  }
+  new MutationObserver(updateEmptyCards).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  updateEmptyCards();
+})();
+</script>
 </body>
 </html>
